@@ -1,0 +1,46 @@
+# ============================================================
+# 答题卡识别系统 — 固定模板模式配置
+# ============================================================
+
+# --- 模板 ---
+template:
+  template_name: shanghai_math_2025_page1
+
+# --- PaddleOCR ---
+ocr:
+  engine: "paddleocr"
+  lang: "ch"
+  use_gpu: false
+  use_textline_orientation: true
+
+# --- OMR 判读阈值 ---
+omr:
+  mark_threshold: 0.18        # black_score >= 此值为已填涂
+  gap_threshold: 0.08         # top - second < 此值判为疑似
+  weak_threshold: 0.10        # black_score >= 此值且 < mark 为弱填涂
+  black_v_threshold: 90       # V 通道阈值
+  max_single_marked: 1        # 单选题最多填涂数，超过判为多填
+
+# --- OCR 字段关键词（兼容旧配置） ---
+fields:
+  school: {keywords: ["学校"]}
+  name: {keywords: ["姓名"]}
+  student_id: {keywords: ["学号", "准考证号"]}
+  class_name: {keywords: ["班级"]}
+  subject: {keywords: ["科目"]}
+
+# --- Debug ---
+debug:
+  enabled: true
+  log_level: "DEBUG"
+
+# --- 路径 ---
+paths:
+  temp_dir: "./temp"
+  upload_dir: "./temp/uploads"
+  output_dir: "./output"
+  debug_dir: "./debug"
+
+# --- 通用 ---
+general:
+  default_dpi: 200
