@@ -1,10 +1,10 @@
 # ============================================================
-# 答题卡识别系统 — 固定模板模式配置
+# 答题卡识别系统 — 语法制导自动定位配置
 # ============================================================
 
-# --- 模板 ---
+# --- 动态模板 ---
 template:
-  template_name: shanghai_math_2025_page1
+  auto_template_dir: "./templates/auto_generated"
 
 # --- PaddleOCR ---
 ocr:
@@ -19,15 +19,20 @@ omr:
   gap_threshold: 0.08         # top - second < 此值判为疑似
   weak_threshold: 0.10        # black_score >= 此值且 < mark 为弱填涂
   black_v_threshold: 90       # V 通道阈值
-  max_single_marked: 1        # 单选题最多填涂数，超过判为多填
 
-# --- OCR 字段关键词（兼容旧配置） ---
-fields:
-  school: {keywords: ["学校"]}
-  name: {keywords: ["姓名"]}
-  student_id: {keywords: ["学号", "准考证号"]}
-  class_name: {keywords: ["班级"]}
-  subject: {keywords: ["科目"]}
+# --- 候选区域检测 ---
+region_detection:
+  min_area: 5000              # 最小区域面积 (px)
+  pink_hsv_lower: [140, 20, 180]   # 印刷粉 HSV 下限
+  pink_hsv_upper: [170, 255, 255]  # 印刷粉 HSV 上限
+  black_v_threshold: 80       # 印刷黑 V 通道阈值
+  iou_dedup_threshold: 0.7    # 去重 IoU 阈值
+
+# --- 区域特征 ---
+region_features:
+  grid_cell_min: 6            # 网格最小格宽/高
+  grid_cell_max: 35           # 网格最大格宽/高
+  option_label_patterns: ["A", "B", "C", "D", "E", "F", "G"]
 
 # --- Debug ---
 debug:
@@ -40,6 +45,14 @@ paths:
   upload_dir: "./temp/uploads"
   output_dir: "./output"
   debug_dir: "./debug"
+
+# --- OCR 字段关键词 ---
+fields:
+  school: {keywords: ["学校"]}
+  name: {keywords: ["姓名"]}
+  student_id: {keywords: ["学号", "准考证号"]}
+  class_name: {keywords: ["班级"]}
+  subject: {keywords: ["科目"]}
 
 # --- 通用 ---
 general:

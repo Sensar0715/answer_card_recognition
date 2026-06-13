@@ -1,0 +1,7 @@
+debug/
+output/
+temp/
+templates/auto_generated/
+*.pyc
+__pycache__/
+.env
